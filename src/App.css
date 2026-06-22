@@ -1,0 +1,239 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap');
+
+:root {
+  --paper: #FBF7EF;
+  --paper-deep: #F2EBDC;
+  --ink: #2B2A28;
+  --ink-soft: #6b6960;
+  --forest: #2F4A3C;
+  --forest-light: #3d6350;
+  --mustard: #D9A33B;
+  --line: #E2D8C3;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Inter', sans-serif;
+}
+
+.app {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+  min-height: 100vh;
+}
+
+/* ===== Header ===== */
+.header {
+  text-align: center;
+  padding: 60px 0 40px;
+}
+
+.eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  color: var(--forest-light);
+  margin-bottom: 10px;
+}
+
+.logo-text {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 3rem;
+  letter-spacing: -1px;
+  color: var(--ink);
+  margin-bottom: 32px;
+}
+
+/* ===== Search Bar ===== */
+.search-bar {
+  display: flex;
+  gap: 10px;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.search-input {
+  flex: 1;
+  padding: 14px 18px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  background: white;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  color: var(--ink);
+  transition: border-color 0.2s;
+}
+.search-input:focus { outline: none; border-color: var(--forest); }
+.search-input::placeholder { color: var(--ink-soft); }
+
+.search-btn {
+  background: var(--forest);
+  color: white;
+  border: none;
+  padding: 14px 26px;
+  border-radius: var(--radius);
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+.search-btn:hover:not(:disabled) { background: var(--forest-light); }
+.search-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* ===== States ===== */
+.empty-state {
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  padding: 60px 0;
+}
+
+.error-banner {
+  background: #fbeaea;
+  border: 1px solid #d98a8a;
+  color: #a13c3c;
+  padding: 12px 18px;
+  border-radius: var(--radius);
+  margin-bottom: 24px;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* ===== Recipe Grid ===== */
+.recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+  margin-top: 16px;
+}
+
+/* ===== Recipe Card (index-card feel) ===== */
+.recipe-card {
+  background: white;
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  box-shadow: 2px 3px 0 var(--line);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.recipe-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 3px 6px 0 var(--mustard);
+}
+
+.card-image-wrap { aspect-ratio: 4/3; overflow: hidden; }
+.card-image { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.card-body { padding: 16px; }
+
+.card-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 10px;
+}
+
+.card-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.5px;
+  background: var(--paper-deep);
+  color: var(--forest);
+  padding: 4px 9px;
+  border-radius: 6px;
+}
+
+/* ===== Modal ===== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(43, 42, 40, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 50;
+}
+
+.modal-content {
+  background: var(--paper);
+  border-radius: 14px;
+  max-width: 600px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: white;
+  border: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  cursor: pointer;
+  color: var(--ink);
+  z-index: 2;
+}
+
+.modal-image { width: 100%; height: 220px; object-fit: cover; }
+
+.modal-body { padding: 28px 28px 36px; }
+
+.modal-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.modal-summary {
+  margin: 18px 0;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  color: var(--forest);
+  margin: 22px 0 10px;
+  text-transform: uppercase;
+}
+
+.ingredient-list { padding-left: 20px; }
+.ingredient-list li { margin-bottom: 6px; font-size: 0.92rem; line-height: 1.5; }
+
+.instructions-text { font-size: 0.92rem; line-height: 1.7; color: var(--ink); }
+
+/* ===== Footer ===== */
+.footer-note {
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  margin-top: 60px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 480px) {
+  .logo-text { font-size: 2.2rem; }
+  .search-bar { flex-direction: column; }
+}
